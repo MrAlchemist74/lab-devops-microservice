@@ -1,0 +1,80 @@
+{
+  "info": {
+    "name": "MicroserviceLab",
+    "_postman_id": "b3a7f6b2-8e4d-4f2d-9c65-111111111111",
+    "description": "FastAPI + Postgres CRUD",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/v1/health", "host": ["{{baseUrl}}"], "path": ["api","v1","health"] }
+      }
+    },
+    {
+      "name": "Create Item",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Buy milk\",\n  \"description\": \"2 liters\",\n  \"is_done\": false\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/v1/items", "host": ["{{baseUrl}}"], "path": ["api","v1","items"] }
+      }
+    },
+    {
+      "name": "List Items",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/v1/items?skip=0&limit=100", "host": ["{{baseUrl}}"], "path": ["api","v1","items"], "query": [
+          { "key": "skip", "value": "0" },
+          { "key": "limit", "value": "100" }
+        ]}
+      }
+    },
+    {
+      "name": "Get Item by ID",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/v1/items/1", "host": ["{{baseUrl}}"], "path": ["api","v1","items","1"] }
+      }
+    },
+    {
+      "name": "Patch Item",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"is_done\": true\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/v1/items/1", "host": ["{{baseUrl}}"], "path": ["api","v1","items","1"] }
+      }
+    },
+    {
+      "name": "Delete Item",
+      "request": {
+        "method": "DELETE",
+        "url": { "raw": "{{baseUrl}}/api/v1/items/1", "host": ["{{baseUrl}}"], "path": ["api","v1","items","1"] }
+      }
+    },
+    {
+      "name": "Create Item (Invalid: empty title)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"description\": \"should fail\"\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/v1/items", "host": ["{{baseUrl}}"], "path": ["api","v1","items"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://185.230.191.32:8000" }
+  ]
+}
